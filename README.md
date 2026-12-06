@@ -32,8 +32,11 @@ normally on the old version.
 1. Join the box's WiFi with your phone (see [Phone app](USER_GUIDE.md#9-phone-app-phone-link)).
 2. Open the app and go to **Update**. The app fetches the list of versions from this page over the
    phone's mobile data.
-3. Pick the version to install. If the phone cannot download it directly, download
-   `geopix_<version>_firmware.bin` from the Releases page and use **Choose a .bin file**.
+3. Pick the version to install. The app downloads it (tap **✕ Stop** to cancel), then asks once
+   more before installing it on the box.
+4. Boxes on **v2.0 or v2.1** cannot download from the app (fixed in v2.2): use OTA UPDATE on the
+   box, or download `geopix_<version>_firmware.bin` from the Releases page and use
+   **Choose a .bin file**.
 
 The box must be on its **main menu** while it updates from the app.
 
