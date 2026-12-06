@@ -59,6 +59,11 @@ The box has two outputs for the camera's remote cable:
 The box can also fire over **Bluetooth**: a Sony camera, or a phone's camera app. See
 [section 5](#5-trigger-outputs-and-bluetooth).
 
+**Sensor cable (v2.1 and later).** From v2.1 the box reads the TF-Luna sensor over UART, which
+is faster and more precise. The cable stays the same, but the sensor's **pin 5 must be left
+unconnected**. Boxes built for v2.0 or earlier have pin 5 wired to GND: have it disconnected
+**before** updating, or the sensor will show no distance.
+
 **A bulb exposure needs a direct cable to the camera.** Radio triggers such as PocketWizard send
 "one press", not a button held for the whole exposure, so a bulb through one comes out as a short
 frame. Use a direct cable, or a trigger that can hold its contact.
@@ -218,16 +223,25 @@ The schedule runs in every mode, even when SLEEP & WAKE is not open.
 
 Control a box and see what it is doing from your phone, with no internet needed.
 
-**Connecting:**
+**WiFi at power-on (v2.1):** the box switches its WiFi on by itself about 5 seconds after it is
+switched on. If no phone joins within **3 minutes**, the WiFi goes off again to save the battery.
+Opening **SETTING › Phone Link** switches it back on.
 
-1. On the box: **SETTING › Phone Link** (opening this screen switches the box's WiFi on).
-2. On the phone: in WiFi settings choose **GEOPIX-A** (after the box's name) and enter the password
-   shown on the box's screen.
-3. Open Safari at **http://geopix.local** (or **http://192.168.4.1**).
-4. Tip: **Add to Home Screen** (Share › Add to Home Screen). Next time just join the WiFi and tap
-   the Geopix icon. The same icon works for every box.
-5. In the iPhone's WiFi settings, turn on **Auto-Join** for the GEOPIX network so the phone does
-   not switch to mobile data (the box's network has no internet).
+**Connecting the first time (QR code):**
+
+1. On the box: **SETTING › Phone Link › QR**.
+2. **QR 1/2**: scan it with the iPhone Camera and tap **Join** to join the box's WiFi.
+3. On the box press **NEXT**. **QR 2/2**: scan it to open the app in Safari.
+4. The first time, the app shows how to add it to the **Home Screen** (Share › Add to Home Screen).
+   After that, tap the Geopix icon. The same icon works for every box.
+
+Without the QR: in the phone's WiFi settings choose **GEOPIX-A** (after the box's name), enter the
+password shown on the box, and open Safari at **http://192.168.4.1** (or **http://geopix.local**).
+
+Each box has its own WiFi and password. The phone remembers each one and joins it again by itself
+when it is near. **Renaming a box** changes its WiFi name: scan its QR 1/2 once more.
+
+From v2.1, the phone **keeps using mobile data** for the internet while it is on the box's WiFi.
 
 **In the app:**
 
@@ -240,7 +254,8 @@ Control a box and see what it is doing from your phone, with no internet needed.
 - The icons at the top: WiFi, ESP-NOW (Multi Box), Bluetooth, and the box's battery.
 - **Device**: the box's name, firmware, battery and clock, and a QR code to this guide.
 
-Lock the phone and come back: the app reconnects by itself and returns to the page you were on.
+Lock the phone and come back: the phone stays on the box's WiFi, and the app reconnects by itself
+and returns to the page you were on.
 The box's WiFi **stays on while it is shooting** (Auto Shoot, Timelapse, Trail, Multi Box) or while
 other boxes are linked to it. Sitting on the menu with no phone connected, it switches its WiFi off
 after **30 minutes** to save the battery.
@@ -303,6 +318,8 @@ app, or over USB. **A box running v1.9 or older must be flashed to v2.0 over USB
 | The camera now and then ignores a shot | Raise **Pulse Width** (TRIGGER › Advance) |
 | A bulb comes out as a short frame | A radio trigger (PocketWizard…) is in between: use a direct cable |
 | The app will not open | Check the box's WiFi is on (SETTING › Phone Link) and the phone is on the right GEOPIX network, then reopen the app |
+| No distance after updating to v2.1 | The sensor's pin 5 is still wired to GND: disconnect it (see [section 2](#2-connecting-the-camera)) and switch the box off and on |
+| The QR does not scan | Hold the phone 10-15 cm from the screen and turn the brightness up (SETTING › Brightness) |
 | A linked box shows "out of reach" | Check it is on, **Join hub** is ON, and it is in range. If its own WiFi was just switched on and off, switch that box off and on once |
 | A box stays on "Loading through the hub…" | Add it to the hub again (+ Box › Search › Add) |
 | Multi Box blinks **ID IN USE** | Two boxes share a **Box Name**: rename one |

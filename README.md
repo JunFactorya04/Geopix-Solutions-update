@@ -62,6 +62,14 @@ the cable in, and after flashing unplug it and plug it in again normally.
 
 ---
 
+## ⚠ Updating to v2.1: sensor wiring
+
+From v2.1 the TF-Luna sensor is read over UART. **Before updating, the sensor's pin 5 must be
+disconnected** (boxes built for v2.0 or earlier have it wired to GND). The rest of the cable is
+unchanged. A box updated without this change shows no distance until pin 5 is disconnected.
+
+---
+
 ## ⚠ Boxes running v1.9 or older
 
 Older versions look for updates at an address that is no longer available. **Flash v2.0 once over
