@@ -6,7 +6,7 @@ Geopix Pro Capture is an intelligent automated camera triggering system designed
 event photography, delivering precise, fast, and reliable captures so you never miss a moment.
 
 This repository is where its **firmware** is published. A Geopix box looks for new versions here
-when you update it (OTA UPDATE on the box, or the Update page in the phone app).
+when you update it (**CONNECT › Update** on the box, or the Update page in the phone app).
 
 - **Latest version:** see [Releases](../../releases/latest)
 - **User guide:** [USER_GUIDE.md](USER_GUIDE.md)
@@ -19,9 +19,9 @@ There are three ways. The firmware that is running stays in place until the new 
 downloaded and verified, so if power or the connection is lost halfway, the box still starts
 normally on the old version.
 
-### 1. On the box, over WiFi (OTA UPDATE)
+### 1. On the box, over WiFi (CONNECT › Update)
 
-1. On the main menu, open **OTA UPDATE**.
+1. On the main menu, open **CONNECT**, then **Update** (**OTA UPDATE** on v2.2 and older).
 2. Pick a WiFi network **with internet access** (your home WiFi, or your phone's hotspot) and
    enter its password.
 3. The box lists the published versions. Pick the one to install and confirm.

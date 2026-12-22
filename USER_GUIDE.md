@@ -2,7 +2,7 @@
 
 # Geopix Pro Capture: user guide
 
-For firmware **v2.0** and later. The version a box runs is shown under **SETTING › Info**.
+For firmware **v2.0** and later. The Bluetooth and camera parts describe **v2.5**. The version a box runs is shown under **SETTING › Info**.
 
 Geopix Pro Capture triggers your camera automatically. Its **TF-Luna** distance sensor sees a
 runner, an animal or a car go by and fires the camera over a cable or Bluetooth. It can shoot on
@@ -56,8 +56,8 @@ The box has two outputs for the camera's remote cable:
 > labels are the other way round: the port printed **G1** is Shutter. Wire by function, not by
 > the printed label.
 
-The box can also fire over **Bluetooth**: a Sony camera, or a phone's camera app. See
-[section 5](#5-trigger-outputs-and-bluetooth).
+The box can also fire over **Bluetooth**: up to three cameras (Sony, Canon or Nikon), or two cameras
+and a phone's camera app. See [section 5](#5-trigger-outputs-and-bluetooth).
 
 **Sensor cable (v2.1 and later).** From v2.1 the box reads the TF-Luna sensor over UART, which
 is faster and more precise. The cable stays the same, but the sensor's **pin 5 must be left
@@ -86,8 +86,10 @@ normally 200 Hz).
 | **Advance >** | Sensor settings |
 | **START / STOP** | Start / stop |
 
-- **AF**: Focus Delay 100-300 ms (default 150), Shutter 5-100 ms (default 17).
-- **MF**: Shutter 5-100 ms.
+- **AF**: Focus Delay 100-300 ms (default 150), Shutter 5-200 ms (default 17).
+- **MF**: Shutter 5-200 ms.
+
+These are the same two values as in **TRIGGER › Advance**: change one and the other follows.
 
 **AF delays every shot by the Focus Delay.** If the camera is on manual focus, choose **MF** for
 the fastest response.
@@ -137,25 +139,62 @@ Night sky, Building), the expected finish time, and the seconds of video shot so
 | Item | Meaning |
 |---|---|
 | **Beep** | Beep on every shot |
-| **Bluetooth >** | Pair a Sony camera or a phone |
-| **Advance > Pulse Width** | Length of the shutter pulse, 1-200 ms (default 6). Shared by every mode except Auto Shoot. Raise it if a camera, flash or radio trigger misses a shot now and then |
+| **Bluetooth >** | Pair up to three cameras, or two cameras and a phone |
+| **Advance > Shutter** | Length of the shutter pulse, 5-200 ms. Shared by every mode, Auto Shoot included. Raise it if a camera, flash or radio trigger misses a shot now and then |
+| **Advance > Focus Delay** | Half press before the shot, 100-300 ms. Used by **AF** in Auto Shoot |
 | **TEST TRIGGER** | Fire one test shot |
 
 In the phone app, the **Trigger out** card has a **Test** button for each output (G2 shutter and
 G1 half press).
 
-**Bluetooth: one device at a time.**
+**Bluetooth: up to three cameras (v2.5 and later).**
 
-- **Sony camera**: put the camera in Bluetooth pairing mode, then choose **Pair** (the box scans
-  for about 10 seconds). Next time use **Connect**. Bulb over Bluetooth works with Sony.
-- **Smartphone**: choose **Pair**, then in the phone's Bluetooth settings select
-  **GEOPIX Remote**. The box sends "volume up", which the iOS and Android camera apps take as the
-  shutter button. There is no bulb for a phone.
-- **Forget**: removes that device's pairing.
+The box has **three places**: any mix of Sony, Canon and Nikon cameras, with at most one phone among
+them. The Geopix app does not take a place.
 
-Bluetooth switches itself off after **60 seconds** without a connection (a yellow countdown on
-screen), to save the battery. The wired G2 output always fires, even while Bluetooth is
-reconnecting.
+> Tested on real hardware with one Sony A7 IV. Two or three cameras at once, Canon and Nikon are not
+> confirmed on real cameras yet: try your own setup before an important shoot.
+
+**TRIGGER › Bluetooth** lists:
+
+| Item | Meaning |
+|---|---|
+| **Bluetooth** | ON / OFF for the cameras and the phone's shutter button. OFF keeps every pairing; the Geopix app stays connected |
+| **CAM 1, CAM 2, CAM 3** | One page per camera |
+| **SMARTPHONE** | A phone's camera app |
+
+**Pairing a camera**
+
+1. Put **one** camera in its Bluetooth remote pairing mode.
+2. Open an empty **CAM** page and press **PAIR AUTO**. The box looks for about 5 seconds and
+   recognises the brand by itself. **Not found**: check the camera is still in pairing mode and press
+   it again. **2+ found**: more than one new camera is in pairing mode, so the box pairs none; leave
+   only one and press it again.
+3. Repeat with the next camera on the next empty page.
+
+**On a camera's page**
+
+- **PAUSE**: disconnects the camera and frees its place, but keeps the pairing. A paused camera stays
+  off, even after a restart, until you press **CONNECT**.
+- **UNASSIGN**: removes the camera from the box. To use it again, pair it again.
+
+A camera that loses its connection keeps its place, and the box keeps trying to reconnect until you
+press **PAUSE**. After a restart, the cameras that are not paused reconnect by themselves, except on a
+box with **Join hub** ON: there, press **CONNECT**. Pause the cameras you are not using, to save the
+battery.
+
+All cameras use the shared **Shutter** and **Focus Delay** above. The box can also keep separate
+values for each camera, but only if your version of the app offers them.
+
+**Smartphone**: press **PAIR**, then in the phone's Bluetooth settings select **GEOPIX-A REMOTE**
+(with your box's name). The box sends "volume up", which the iOS and Android camera apps take as the
+shutter button. If that iPhone is already connected with the Geopix app, pressing **PAIR** is enough.
+There is no bulb for a phone. Without a connection for **60 seconds** it switches
+itself off and frees its place. **FORGET** removes the phone's pairing; if the same phone also runs
+the Geopix app, only the shutter button stops and the app stays paired.
+
+Hold the knob 1 s, then release, to go back one level. The wired G2 output always fires, even while
+Bluetooth is reconnecting.
 
 ## 6. TRAIL MODE: semi-automatic bulb
 
@@ -306,8 +345,8 @@ The box cannot yet tell when it is charging or fully charged.
 
 ## 13. Updating the firmware
 
-See the [README](README.md#updating-the-firmware): over WiFi on the box (OTA UPDATE), from the phone
-app, or over USB. **A box running v1.9 or older must be flashed to v2.0 over USB once.**
+See the [README](README.md#updating-the-firmware): over WiFi on the box (**CONNECT › Update**), from the
+phone app, or over USB. **A box running v1.9 or older must be flashed to v2.0 over USB once.**
 
 ## 14. Troubleshooting
 
@@ -315,7 +354,10 @@ app, or over USB. **A box running v1.9 or older must be flashed to v2.0 over USB
 |---|---|
 | Auto Shoot fires with nobody there | Raise **Detect** to at least twice the noise shown on screen; check that the background behind is fixed |
 | Shots come late | It is on **AF**: switch to **MF** if the camera is on manual focus |
-| The camera now and then ignores a shot | Raise **Pulse Width** (TRIGGER › Advance) |
+| The camera now and then ignores a shot | Raise **Shutter** (TRIGGER › Advance) |
+| A Bluetooth camera does not fire | Open its page in TRIGGER › Bluetooth: it must say **Linked**. If it says **Paused**, press **CONNECT** |
+| **BLE full**, or "3 of 3 in use" | All three places are taken: **PAUSE** a camera, or **FORGET** the phone |
+| The iPhone app no longer connects after updating to v2.5 | iPhone Settings › Bluetooth › **Forget This Device** for GEOPIX-A (your box's name), then pair again in the app |
 | A bulb comes out as a short frame | A radio trigger (PocketWizard…) is in between: use a direct cable |
 | The app will not open | Check the box's WiFi is on (SETTING › Phone Link) and the phone is on the right GEOPIX network, then reopen the app |
 | No distance after updating to v2.1 | The sensor's pin 5 is still wired to GND: disconnect it (see [section 2](#2-connecting-the-camera)) and switch the box off and on |
