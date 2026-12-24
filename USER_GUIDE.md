@@ -178,15 +178,16 @@ them. The Geopix app does not take a place.
   off, even after a restart, until you press **CONNECT**.
 - **UNASSIGN**: removes the camera from the box. To use it again, pair it again.
 
-A camera that loses its connection keeps its place, and the box keeps trying to reconnect until you
-press **PAUSE**. After a restart, the cameras that are not paused reconnect by themselves, except on a
-box with **Join hub** ON: there, press **CONNECT**. Pause the cameras you are not using, to save the
-battery.
+A camera that loses its connection keeps its place, and the box looks for it for **2 minutes**. If it
+is not found by then, the box pauses it until you press **CONNECT** or switch the box off and on, so
+a camera left at home does not keep the radio busy. The same 2 minutes apply after power-on. After a
+restart, the cameras that are not paused reconnect by themselves, except on a box with **Join hub**
+ON: there, press **CONNECT**. Pause the cameras you are not using, to save the battery.
 
 All cameras use the shared **Shutter** and **Focus Delay** above. The box can also keep separate
 values for each camera, but only if your version of the app offers them.
 
-**Smartphone**: press **PAIR**, then in the phone's Bluetooth settings select **GEOPIX-A REMOTE**
+**Smartphone**: press **PAIR**, then in the phone's Bluetooth settings select **GEOPIX-A REMOTE** (your box's name + REMOTE)
 (with your box's name). The box sends "volume up", which the iOS and Android camera apps take as the
 shutter button. If that iPhone is already connected with the Geopix app, pressing **PAIR** is enough.
 There is no bulb for a phone. Without a connection for **60 seconds** it switches
@@ -231,7 +232,7 @@ finish and closes it. An optional **Flash box** fires a flash along the way.
 
 **How to use it:**
 
-1. Give each box a **Box Name** (SETTING › Phone Link): A, B, C… The **Node ID** follows the name
+1. Give each box a **Box Letter** (CONNECT › Multi Box): A, B, C… The **Node ID** follows the letter
    (A = 1, B = 2…) by itself.
 2. Open **MULTI BOX** on each box and set its **Role** under **ADVANCE**.
 3. Pair the boxes: **Pair / Add Node** on each box, or **Pair all** in the app.
@@ -262,19 +263,23 @@ The schedule runs in every mode, even when SLEEP & WAKE is not open.
 
 Control a box and see what it is doing from your phone, with no internet needed.
 
-**WiFi at power-on (v2.1):** the box switches its WiFi on by itself about 5 seconds after it is
-switched on. If no phone joins within **3 minutes**, the WiFi goes off again to save the battery.
-Opening **SETTING › Phone Link** switches it back on.
+**Box Name (v2.5.2):** **CONNECT › Box Name** gives the box a name such as **TNA-01** (1 to 3 letters,
+then 01-99). The app and the phone's Bluetooth list then show **GEOPIX-TNA-01**; it can also be set
+from the app. Without a name the box uses its letter (**GEOPIX-A**). The WiFi and Multi Box keep the
+letter.
+
+**WiFi:** the Geopix iPhone app connects over Bluetooth, which is on from power-on. The box's WiFi
+is the backup and stays off until you open **CONNECT › Phone Link** and choose **WIFI ON**.
 
 **Connecting the first time (QR code):**
 
-1. On the box: **SETTING › Phone Link › QR**.
+1. On the box: **CONNECT › Phone Link › QR**.
 2. **QR 1/2**: scan it with the iPhone Camera and tap **Join** to join the box's WiFi.
 3. On the box press **NEXT**. **QR 2/2**: scan it to open the app in Safari.
 4. The first time, the app shows how to add it to the **Home Screen** (Share › Add to Home Screen).
    After that, tap the Geopix icon. The same icon works for every box.
 
-Without the QR: in the phone's WiFi settings choose **GEOPIX-A** (after the box's name), enter the
+Without the QR: in the phone's WiFi settings choose **GEOPIX-A** (after the box's letter), enter the
 password shown on the box, and open Safari at **http://192.168.4.1** (or **http://geopix.local**).
 
 Each box has its own WiFi and password. The phone remembers each one and joins it again by itself
@@ -306,7 +311,7 @@ can be the hub: it is simply the one whose WiFi the phone is on.
 
 **First time, for each other box:**
 
-1. On that box: **SETTING › Phone Link**, set a **Box Name** (B for example), turn **Join hub** ON,
+1. On that box: **CONNECT › Multi Box**, set a **Box Letter** (B for example), turn **Join hub** ON,
    and **stay on that screen**. Its own WiFi does not need to be on.
 2. In the app (joined to the hub): tap **+ Box › Search**, pick the box that is found, tap **Add**.
 3. The box shows **"Pair with GEOPIX-A?"**: choose **OK**.
@@ -329,7 +334,6 @@ hub), join B's WiFi and add the other boxes to B.
 | **Power Save** | How long before the screen dims |
 | **Theme** | Colour theme |
 | **Rotation** | Turn the screen 180° |
-| **Phone Link** | WiFi for the app, Box Name, Join hub |
 | **Info** | Firmware version |
 
 ## 12. Battery
@@ -359,12 +363,12 @@ phone app, or over USB. **A box running v1.9 or older must be flashed to v2.0 ov
 | **BLE full**, or "3 of 3 in use" | All three places are taken: **PAUSE** a camera, or **FORGET** the phone |
 | The iPhone app no longer connects after updating to v2.5 | iPhone Settings › Bluetooth › **Forget This Device** for GEOPIX-A (your box's name), then pair again in the app |
 | A bulb comes out as a short frame | A radio trigger (PocketWizard…) is in between: use a direct cable |
-| The app will not open | Check the box's WiFi is on (SETTING › Phone Link) and the phone is on the right GEOPIX network, then reopen the app |
+| The app will not open | Check the box's WiFi is on (CONNECT › Phone Link) and the phone is on the right GEOPIX network, then reopen the app |
 | No distance after updating to v2.1 | The sensor's pin 5 is still wired to GND: disconnect it (see [section 2](#2-connecting-the-camera)) and switch the box off and on |
 | The QR does not scan | Hold the phone 10-15 cm from the screen and turn the brightness up (SETTING › Brightness) |
 | A linked box shows "out of reach" | Check it is on, **Join hub** is ON, and it is in range. If its own WiFi was just switched on and off, switch that box off and on once |
 | A box stays on "Loading through the hub…" | Add it to the hub again (+ Box › Search › Add) |
-| Multi Box blinks **ID IN USE** | Two boxes share a **Box Name**: rename one |
+| Multi Box blinks **ID IN USE** | Two boxes share a **Box Letter**: change one |
 | The Start box shows **MAIN STOPPED** | Press **START** on the Main box |
 
 ---
